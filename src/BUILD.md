@@ -15,10 +15,11 @@ opened by pathname.
 To assemble only the earlier route through sleep, run
 `python3 src/assemble.py --short`.
 
-Run `make clone` to clone both vaults at `mnt/root` and `mnt/user`, or
-`make pull` to clone and fast-forward both mounts. All book builds run
-`make pull` before reading the vaults. Set `ROOT_VAULT_URL` and
-`USER_VAULT_URL` to select alternate remotes on the initial clone.
+The build fetches `the-book-of-us/sudocode-root` into `mnt/root` and
+`the-book-of-us/sudocode-user` into `mnt/user`. Run `make clone` to set up
+both mounts, or `make pull` to clone and fast-forward them. All book builds
+run `make pull` before reading the vaults. Set `ROOT_VAULT_URL` and
+`USER_VAULT_URL` to select alternate origins for the mounts.
 
 ## Release targets
 

@@ -19,8 +19,8 @@ VOLUME ?= 0
 PUBLISHER ?= kdp
 TRIM ?= 7x10
 ALPHABETICAL ?= 0
-ROOT_VAULT_URL ?= https://github.com/thedynamiclinker/the-book-of-roots.git
-USER_VAULT_URL ?= https://github.com/thedynamiclinker/the-book-of-users.git
+ROOT_VAULT_URL ?= https://github.com/the-book-of-us/sudocode-root.git
+USER_VAULT_URL ?= https://github.com/the-book-of-us/sudocode-user.git
 ROOT_VAULT := ../mnt/root
 USER_VAULT := ../mnt/user
 
@@ -121,19 +121,23 @@ print-build:
 	@mkdir -p "$(print-output)"
 	+@$(call build-lock,$(print-output)/.build.lock) $(MAKE) BUILD_PRINT=1 $(PRINT_STEP)
 
-clone:
+clone pull:
 	@mkdir -p ../mnt
 	@set -eu; \
+	update_vault() { \
+	    path=$$1; url=$$2; \
+	    if [ ! -e "$$path/.git" ]; then \
+	        git clone --branch master -- "$$url" "$$path"; \
+	    else \
+	        if [ "$$(git -C "$$path" config --local --get remote.origin.url)" != "$$url" ]; then \
+	            git -C "$$path" remote set-url origin "$$url"; \
+	        fi; \
+	        if [ "$@" = pull ]; then git -C "$$path" pull --ff-only origin master; fi; \
+	    fi; \
+	}; \
 	{ flock 9; \
-	  if [ ! -e "$(ROOT_VAULT)/.git" ]; then git clone --branch master -- "$(ROOT_VAULT_URL)" "$(ROOT_VAULT)"; fi; \
-	  if [ ! -e "$(USER_VAULT)/.git" ]; then git clone --branch master -- "$(USER_VAULT_URL)" "$(USER_VAULT)"; fi; \
-	} 9>../mnt/.vaults.lock
-
-pull: clone
-	@set -eu; \
-	{ flock 9; \
-	  git -C "$(ROOT_VAULT)" pull --ff-only origin master; \
-	  git -C "$(USER_VAULT)" pull --ff-only origin master; \
+	  update_vault "$(ROOT_VAULT)" "$(ROOT_VAULT_URL)"; \
+	  update_vault "$(USER_VAULT)" "$(USER_VAULT_URL)"; \
 	} 9>../mnt/.vaults.lock
 
 build: build-pdf
