@@ -14,3 +14,7 @@ $(print-targets):
 	$(MAKE) -C src $@ $(call cover-path,COVER_INTERIOR) $(call cover-path,COVER_OUTPUT)
 
 pdf open-pdf: open
+
+
+.PHONY: db
+db: ; @cat -- README.md
