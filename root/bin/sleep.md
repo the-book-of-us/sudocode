@@ -106,3 +106,5 @@
 ---
 
 _(Narrator: The file ends here.)_
+
+Goto: [[bin/reboot]]

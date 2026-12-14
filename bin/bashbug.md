@@ -1,4 +1,4 @@
-![[bash-logo-1.png]]
+![[yamr/include/book/bash-logo-1.png]]
 
 
 ---

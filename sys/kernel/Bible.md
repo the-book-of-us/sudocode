@@ -27,17 +27,6 @@ Is it customary in the genre for the so-called beginning to roughly coincide wit
 Against that background, in what follows, we will take the beginning of time to be January 1st, 1970.
 
 ![[unix-time-begin-from-dynamic.png]]
-%% book-image-transcript
-> **Unix time**
->
-> _From The Dynamic Read-Writable Free Encyclopedic Repository of the Modern State of Human Knowledge_
->
-> Unix time is a date and time representation widely used in computing. It measures time by the number of non-leap seconds that have elapsed since 00:00:00 UTC on 1 January 1970, the Unix epoch. For example, at midnight on 1 January 2010, Unix time was 1262304000.
->
-> _Photo caption:_ Unix time passed 1 000 000 000 seconds on 2001-09-09T01:46:40Z. It was celebrated in Copenhagen, Denmark, at a party held by the Danish UNIX User Group at 03:46:40 local time.
->
-> Unix time originated as the system time of Unix operating systems. It has come to be widely used in other computer operating systems, file systems, programming languages, and databases. In modern computing, values are sometimes stored with higher granularity, such as microseconds or nanoseconds.
-%%
 
 
 ## Middle
@@ -77,15 +66,6 @@ Against that background, in what follows, we will take the end of time to be Jan
 
 
 ![[boot/this/book/include/unix-time-end.png]]
-%% book-image-transcript
-> **Year 2038 problem**
->
-> _From Wikipedia, the free encyclopedia_
->
-> The year 2038 problem (also known as Y2038, Y2K38, Y2K38 superbug or the Epochalypse) is a time computing problem that leaves some computer systems unable to represent times after 03:14:07 UTC on 19 January 2038.
->
-> The problem exists in systems which measure Unix time – the number of seconds elapsed since the Unix epoch (00:00:00 UTC on 1 January 1970) – and store it in a signed 32-bit integer.
-%%
 
 ## Frequently Asked Questions
 
@@ -97,4 +77,6 @@ A: The bible data storage format is based on the principle that a database of ti
 
 Q: Who the hell are you people?
 
-A: Glad you asked. We're the [[Authors]].
+A: Glad you asked. We're the Authors.
+
+Goto: [[Authors]]

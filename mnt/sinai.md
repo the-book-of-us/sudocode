@@ -201,7 +201,8 @@ Until next time,
 Now that we're here
 at the letters beginning
 
-<img src="proto-sinaitic-bg-transparent.png" style="width:25%;">
+<img src="../yamr/include/book/by-path/mnt/sinai/proto-sinaitic-bg-transparent.png" style="width:25%;">
+
 Here's a gift.
 
 For the long road ahead.
@@ -211,3 +212,5 @@ For the long road ahead.
 Love always,
 
 -[[lost+found/2/2|The Authors]]
+
+Goto: [[lost+found/2/2]]

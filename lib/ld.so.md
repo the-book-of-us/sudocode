@@ -229,7 +229,7 @@ _(Narrator: A brief silence elapses, before 1 realizes the question isn't rhetor
 
 0: A young mind, not knowing what's coming up a few pages ahead. Sure, you've heard of Gödel. Hell you read the first half of that textbook and it's not as if he never shows up in there. And you've heard all the popular descriptions of incompleteness so many times that the conclusion is already underwhelming at this point. That's not "it". The "it" that hits, right after they define primitive recursion and mu. Because what comes now, it looks different from anything else you've ever seen. And for a young or youngish mind that doesn't know what's coming, it's like feeling the act of "programming" being ripped into existence for the first time by a mind of the kind that had never been seen before on earth. It starts off slow and you're not sure what the textbook is doing. Then it increases in steady drumbeats until you're staring at this book, this book that you've made a policy of reading every word of so far, and you find yourself thinking "What am I supposed to do now?" I can't actually read all this. I mean Christ, just look at it. The density. It's unlike anything you'll ever see in a textbook upstairs. But eventually out of something like stubbornness or OCD or some other mental illness, you---
 
-_(Narrator: At this point, 0's mentally ill rant about \[topic-still-unclear\] has reached a level of manic incoherence where I can no longer in good conscience allow it to continue. It's inconsiderate, considering 1's lack of background in whatever topic this is (not to mention the Reader, who I'm sure is quite confused) and a responsible Narrator has no option but to move the remainder of 0's manic gibberish to the `/opt` directory, where optional things are sent, as a punishment for whatever sins have made them less essential than they otherwise might have been. Depart, ye cursed, into everlasting partial relevance. The remainder of \[whatever-0-is-on-about\] can be found in  [[opt/art|/opt/art]])_
+_(Narrator: At this point, 0's mentally ill rant about \[topic-still-unclear\] has reached a level of manic incoherence where I can no longer in good conscience allow it to continue. It's inconsiderate, considering 1's lack of background in whatever topic this is (not to mention the Reader, who I'm sure is quite confused) and a responsible Narrator has no option but to move the remainder of 0's manic gibberish to the `/opt` directory, where optional things are sent, as a punishment for whatever sins have made them less essential than they otherwise might have been. Depart, ye cursed, into everlasting partial relevance. The remainder of \[whatever-0-is-on-about\] can be found in  /opt/art)_
 
 ---
 
@@ -360,3 +360,5 @@ It is the bottom of all things. The beginning. The fundamentals. It is the bedro
 0: We are the Foundational People.
 
 [[Definition|SYSCALL]]
+
+Goto: [[sys/kernel/Definition]]

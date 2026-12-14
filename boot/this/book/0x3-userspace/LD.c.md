@@ -60,6 +60,8 @@ int main(int argc, char *argv[]) {
 
 1: How do we do that?
 
-0: Well obviously the first step is [[0x31-ld.so#:wq|:wq]]
+0: Well obviously the first step is [[boot/this/book/0x3-userspace/0x31-ld.so#:wq|:wq]]
 
 `*/`
+
+Goto: [[boot/this/book/0x3-userspace/0x31-ld.so#:wq]]

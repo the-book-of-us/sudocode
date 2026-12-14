@@ -89,4 +89,4 @@ ld:
 
 0: Not now. Follow me.
 
-goto: [[0x31-ld.so]]
+goto: [[boot/this/book/0x3-userspace/0x31-ld.so|0x31-ld.so]]

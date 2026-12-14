@@ -33,13 +33,6 @@
 0: So you presumably read this part:
 
 ![[who-is-we.png]]
-%% book-image-transcript
-> etc / principles / 01 - Finish Hello World
->
-> **01 - Finish Hello World**
->
-> - It's not always clear why we do this thing called "programming."
-%%
 1: Yeah.
 
 0: You weren't confused back then. So I assume you have an answer.
@@ -49,16 +42,6 @@
 0: To this.
 
 ![[who-is-we-circled.png]]
-%% book-image-transcript
-```text
-             etc / principles / 01 - Finish Hello World
-
-01 - Finish Hello World
-
-* It's not always clear why (we) do this thing called
-  "programming."
-```
-%%
 
 
 0: Who's we?

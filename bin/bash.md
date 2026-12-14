@@ -1,28 +1,5 @@
 ## A Bug in History
 
-%%
-> We were building Mark II in the summer of 1945.
-> 
-> It was a hot summer in Cambridge一naturally, since it was World War II.
-> 
-> We were working in a World War I temporary building. There was no air-conditioning, and the screens weren't very good.
-> 
-> One day, Mark II stopped.
-> 
-> We finally located the trouble in one of the relays一one of the big signal relays. Inside the relay, beaten to death by the relay contacts, was a moth一about this big.
-> 
-> The operator got a pair of tweezers and very carefully removed it from the relay. He put it in the log book, taped it in with Scotch tape, and underneath he wrote:
-> 
-> _First actual case of bug being found._
-> 
-> I'm sure you'll be pleased to know that the bug is still there, under the Scotch tape, in the log book.
->
-> -Hopper
-
-![[1945-first-actual-bug-found.jpeg]]
-
----
-%%
 
 0: A shell history expansion. It expands to whatever the most recent line was in our chat history where one of us said the word "programmers." Sorry, old habit.
 

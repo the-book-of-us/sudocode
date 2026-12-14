@@ -672,7 +672,7 @@ _(Narrator: 1's sudden return seems to have surprised 0, triggering history expa
 
 0: Of course, head over with me to `/etc/principles`.
 
-_(Narrator: Our characters head over to [[01 - Finish Hello World|/etc/principles]], where 0 makes a new file.)_
+_(Narrator: Our characters head over to /etc/principles, where 0 makes a new file.)_
 
 ## First Principles
 

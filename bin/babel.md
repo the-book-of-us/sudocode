@@ -19,9 +19,6 @@
 0: Armed with the power of names, the people became powerful.
 
 ![[babel-story-01.jpg]]
-%% book-image-transcript
-> Genesis 11 recounts the Tower of Babel narrative, where all humanity, possessing a single language, settled in Shinar and built a city and a tower to "make a name for themselves" and avoid being scattered. God, seeing humanity's unity and prideful ambition to reach heaven through their own efforts, confused their languages and scattered them across the earth.
-%%
 
 1: Nevermind, not programming.
 
@@ -38,13 +35,6 @@ Though many languages had by this time been created, the people with their power
 Through their work, the whole world was now of one language and one speech.
 
 ![[babel-story-02.jpg]]
-%% book-image-transcript
-> **Genesis 11 · King James Version**
->
-> **11** And the whole earth was of one language, and of one speech.
->
-> **2** And it came to pass, as they journeyed from the east, that they found a plain in the land of Shinar; and they dwelt there.
-%%
 
 1: Why are we reading the bib---
 
@@ -63,20 +53,12 @@ Through their work, the whole world was now of one language and one speech.
 0: In those days, the people often spoke in "Go to."
 
 ![[babel-story-03.jpg]]
-%% book-image-transcript
-> **3** And they said one to another, Go to, let us make brick, and burn them thoroughly. And they had brick for stone, and slime had they for morter.
-%%
 
 1: Is that actually in the bible?
 
 0: Fueled by their ambition, they said "Go to, let us build a big thing."
 
 ![[babel-story-04.jpg]]
-%% book-image-transcript
-> **3** And they said one to another, Go to, let us make brick, and burn them thoroughly. And they had brick for stone, and slime had they for morter.
->
-> **4** And they said, Go to, let us build us a city and a tower, whose top may reach unto heaven; and let us make us a name, lest we be scattered abroad upon the face of the whole earth.
-%%
 
 1: Damn they said it again.
 
@@ -87,9 +69,6 @@ Through their work, the whole world was now of one language and one speech.
 0: And the L||D said...
 
 ![[babel-story-05.jpg]]
-%% book-image-transcript
-> **6** And the LORD said, Behold, the people is one, and they have all one language; and this they begin to do: and now nothing will be restrained from them, which they have imagined to do.
-%%
 
 1: Why did we suddenly switch from saying `ld` to saying L||D?
 
@@ -117,24 +96,7 @@ Through their work, the whole world was now of one language and one speech.
 
 
 ![[linker.png]]
-%% book-image-transcript
-```text
-+-------+       +-------+       +-------+
-|  lib  |       |  obj  |       |  obj  |
-+-------+       +-------+       +-------+
-     \              |              /
-      \             v             /
-       \        .-------.        /
-        '----> < linker  > <----'
-                '-------'
-       .------------|------------.
-      /             |             \
-     v              v              v
-+-------+       +-------+       +-------+
-|  lib  |       |  dll  |       |  exe  |
-+-------+       +-------+       +-------+
-```
-%%
+<span style="display: block; text-align: center; font-style: italic;">Scholars are divided on what sort of tool that is in the image and why it's here.</span>
 
 
 0: Through the power of L||D, the "Go to" people had achieved their goals. It now appeared they had no adversary who could rival them.
@@ -146,9 +108,6 @@ Through their work, the whole world was now of one language and one speech.
 1: Uh oh...
 
 ![[babel-story-06.jpg]]
-%% book-image-transcript
-> **7** Go to, let us go down, and there confound their language, that they may not understand one another's speech.
-%%
 
 0: "Go to"
 
@@ -163,9 +122,6 @@ Through their work, the whole world was now of one language and one speech.
 1: Why?
 
 ![[babel-story-07.jpg]]
-%% book-image-transcript
-> **8** So the LORD scattered them abroad from thence upon the face of all the earth: and they left off to build the city.
-%%
 
 0: So the L||D scattered the people all across the earth, into different language communities. Different cultures. Different tribes.
 
@@ -212,41 +168,14 @@ _(Narrator: 0 types some commands into a shell.)_
 1: _(Looks to see what 0 just did.)_
 
 ![[babel-ls.png]]
-%% book-image-transcript
-```text
-user@world babel $ ls
-src  Makefile  README.md
-```
-%%
 
 ![[babel-git-status.png]]
-%% book-image-transcript
-```text
-user@world babel $ git status
-On branch master
-Your branch is up to date with 'origin/master'.
-
-nothing to commit, working tree clean
-```
-%%
 
 0: It's a git repo.
 
 1: Thanks, I can see that.
 
 ![[babel-readme.png]]
-%% book-image-transcript
-```text
-user@world babel $ cat README.md
-# babel
-
-babel (noun)
-1. a binary that speaks as many languages as possible.
-2. an old omnilingual tower that terrified the ld.
-
-So sayeth the L||D.
-```
-%%
 
 1: Really?
 
@@ -263,81 +192,20 @@ So sayeth the L||D.
 1: Ok, the main function is written in C.
 
 ![[babel-main.png]]
-%% book-image-transcript
-```text
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-extern int c_function(int x);
-extern int rust_function(int x);
-extern int asm_function(int x);
-extern int cython_function(int x);
-
-int main(int argc, char **argv) {
-    printf("And the whole world was of one language, "
-           "and of one speech...\n");
-
-    int x = 1;
-    x = c_function(x);
-    printf("c_function: returned %d\n", x);
-
-    x = rust_function(x);
-    printf("rust_function: returned %d\n", x);
-
-    x = asm_function(x);
-    printf("asm_function: returned %d\n", x);
-
-    x = cython_function(x);
-    printf("cython_function: returned %d\n", x);
-
-    return x;
-}
-```
-%%
 
 1: Looks like it just calls a bunch of functions in a row.
 
 0: What do the functions do?
 
 ![[babel-c.png]]
-%% book-image-transcript
-```text
-#include <stdio.h>
-
-int c_function(int x) {
-    printf("%s: got value %d\n", __func__, x);
-    return 2*x;
-}
-```
-%%
 
 1: The C function just multiplies a number by two.
 
 ![[babel-rust.png]]
-%% book-image-transcript
-```text
-#[no_mangle]
-pub unsafe extern "C" fn rust_function(x: i32) -> i32 {
-    println!("rust_function: got {}", x);
-    2*x
-}
-```
-%%
 
 1: The rust function does the same thing.
 
 ![[babel-cython.png]]
-%% book-image-transcript
-```text
-from libc.stdlib cimport malloc, free
-from libc.stdio cimport printf
-
-cdef int cython_function(int x):
-    printf("cython_function: got value %d\n", x)
-    return 2*x
-```
-%%
 
 1: What's cython?
 
@@ -346,67 +214,6 @@ cdef int cython_function(int x):
 1: Ok, looks like it does the same thing as the others.
 
 ![[babel-asm.png]]
-%% book-image-transcript
-```text
-%define sys_write       1
-%define stdout          1
-
-DEFAULT REL
-
-section .data
-message: db "asm_function: got "
-integer: db "?"
-newline: db 0x0a, 0x00
-message_len equ $-message-1
-
-section .text
-global asm_function:function
-
-asm_function:
-    push rax
-    push rdx
-    push rsi
-    push rdi
-    push rbx
-
-    ; input is received in register rdi
-    ; 1. move it to rbx
-    ; 2. add 0x30 to rbx as a hacky version of atoi
-    ; 3. use repne scasb to scan string in rdi for char in rax
-    ; 4. repne scasb overshoots by one, so subtract one from
-    ;    rdi to overwrite the '?' in message with the value
-    ;    we received from the c code that called us.
-    mov rbx, rdi
-    add rbx, 0x30
-    mov rcx, message_len
-    lea rdi, [message]
-    mov rax, '?'
-    repne scasb
-    mov byte [rdi-1], bl
-
-    ; 5. use the sys_write syscall to print the message
-    ;    to the screen
-    mov     rdx, message_len    ; write string length
-    lea     rsi, [message]      ; where to start writing
-    mov     rdi, stdout         ; file descriptor
-    mov     rax, sys_write      ; sys_write kernel opcode
-                               ; in x86_64
-    syscall
-
-    pop rbx
-    pop rdi
-    pop rsi
-    pop rdx
-    pop rax
-
-    ; multiply input by 2
-    imul rdi, 2
-    mov rax, rdi
-
-    ; c calling convention returns values in the rax register
-    ret
-```
-%%
 
 1: Holy f---
 
@@ -429,37 +236,12 @@ asm_function:
 0: Just type `make`.
 
 ![[babel-make.png]]
-%% book-image-transcript
-```text
-user@world babel $ make
-gcc -Wall -shared -fPIC -o lib/libc2.so src/c.c
-rustc --crate-type=cdylib -o lib/librust.so src/rust.rs
-nasm -f elf64 src/asm.asm -o obj/asm.o
-gcc -Wall -shared -fPIC -o lib/libasm.so obj/asm.o
-[distorted output]
-You can now run ./babel
-```
-%%
 
 1: So I just run `./babel`?
 
 0: That's what the code seems to be saying.
 
 ![[babel-output-1.png]]
-%% book-image-transcript
-```text
-user@world babel $ ./babel
-And the whole world was of one language, and of one speech...
-c_function: got value 1
-c_function: returned 2
-rust_function: got 2
-rust_function: returned 4
-asm_function: got 4
-asm_function: returned 8
-cython_function: got value 8
-cython_function: returned 16
-```
-%%
 
 1: Is that it?
 
@@ -544,20 +326,6 @@ cython_function: returned 16
 1: Um...
 
 ![[babel-output-2.png]]
-%% book-image-transcript
-```text
-user@world babel $ ./babel | cat
-rust_function: got 2
-asm_function: got 4
-And the whole world was of one language, and of one speech...
-c_function: got value 1
-c_function: returned 2
-rust_function: returned 4
-asm_function: returned 8
-cython_function: got value 8
-cython_function: returned 16
-```
-%%
 
 1: Was this all a trick?
 
@@ -568,38 +336,10 @@ cython_function: returned 16
 0: You tell me.
 
 ![[babel-output-1.png]]
-%% book-image-transcript
-```text
-user@world babel $ ./babel
-And the whole world was of one language, and of one speech...
-c_function: got value 1
-c_function: returned 2
-rust_function: got 2
-rust_function: returned 4
-asm_function: got 4
-asm_function: returned 8
-cython_function: got value 8
-cython_function: returned 16
-```
-%%
 
 1: Ok...
 
 ![[babel-output-2.png]]
-%% book-image-transcript
-```text
-user@world babel $ ./babel | cat
-rust_function: got 2
-asm_function: got 4
-And the whole world was of one language, and of one speech...
-c_function: got value 1
-c_function: returned 2
-rust_function: returned 4
-asm_function: returned 8
-cython_function: got value 8
-cython_function: returned 16
-```
-%%
 
 1: How did you do this?
 
@@ -616,31 +356,6 @@ cython_function: returned 16
 1: So why's it?...
 
 ![[babel-output.png]]
-%% book-image-transcript
-```text
-user@world babel $ ./babel
-And the whole world was of one language, and of one speech...
-c_function: got value 1
-c_function: returned 2
-rust_function: got 2
-rust_function: returned 4
-asm_function: got 4
-asm_function: returned 8
-cython_function: got value 8
-cython_function: returned 16
-
-user@world babel $ ./babel | cat
-rust_function: got 2
-asm_function: got 4
-And the whole world was of one language, and of one speech...
-c_function: got value 1
-c_function: returned 2
-rust_function: returned 4
-asm_function: returned 8
-cython_function: got value 8
-cython_function: returned 16
-```
-%%
 
 1: Ok what's the answer?
 

@@ -42,3 +42,5 @@ Love always,
 -LD
 
 See you in [[sys/kernel/Creation|the beginning]].
+
+Goto: [[sys/kernel/Creation]]

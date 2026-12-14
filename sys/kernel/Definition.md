@@ -65,11 +65,6 @@ From the objective stance, legal system of a nation consists not only of its exp
 For example, consider the phenomenon of "brown bagging."
 
 ![[brown-bagging-03.png]]
-%% book-image-transcript
-> **Brownbagging**
->
-> Consuming an alcoholic drink while concealed, usually, but not necessarily, in a brown paper bag, so as to drink in public where such activities are prohibited ...
-%%
 
 In most of the US, it is illegal to drink alcohol in public. It is, however, common.
 
@@ -82,13 +77,6 @@ The police are not fooled by this.
 Further, the brown bag does not change the laws in any way.
 
 ![[brown-bagging-06.png]]
-%% book-image-transcript
-> _Stroleny Law: Criminal Defense Attorney_
->
-> **Brown Paper Bags Don't Mean Drink in Public**
->
-> Jan 25, 2018 — The brown paper bag does not shield you from any type of criminal charges if you are drinking alcohol in public.
-%%
 
 If this was a true arms race between public drinkers attempting to conceal open containers, and police attempting to enforce this law, then the phenomenon of brown bagging would not exist.
 
@@ -174,3 +162,5 @@ In every field, the Foundational mind asks:
 ---
 
 We now return to our regularly scheduled [[sys/devices/punchlines/1|...]]
+
+Goto: [[sys/devices/punchlines/1]]
