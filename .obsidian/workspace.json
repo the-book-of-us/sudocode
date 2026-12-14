@@ -11,10 +11,14 @@
             "id": "d16452a0c869ff17",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "var/mail/To the Professions.md",
+                "mode": "preview",
+                "source": true
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "To the Professions"
             }
           }
         ]
@@ -182,8 +186,53 @@
       "bases:Create new base": false
     }
   },
-  "active": "91b4af5a27e26833",
+  "active": "d16452a0c869ff17",
   "lastOpenFiles": [
-    "Untitled.md"
+    "README.md",
+    "src/sudocode-short.pdf",
+    "yamr/Zanmen - The Proposal 1/gen/gen-0",
+    "yamr/Zanmen - The Proposal 1/gen",
+    "yamr/Zanmen - The Proposal 1",
+    "yamr/Zanmen - The Proposal/gen",
+    "src/build/short/images/print-14286a2984dc8563.jpg",
+    "src/build/images/print-601d937d9caadda1.jpg",
+    "src/build/images/print-e796fe13f924f6bc.jpg",
+    "src/build/images/print-dbbfd7b05df6efe1.jpg",
+    "src/build/images/print-b720719de41e48dd.jpg",
+    "src/build/images/print-bc620fda71eeafdc.jpg",
+    "src/build/images/print-65e72d6b02b62900.jpg",
+    "src/build/images/print-cc8ec608d486a6a4.jpg",
+    "src/build/short/images/print-7c20c53dd9b3a50b.jpg",
+    "src/build/images/print-7c20c53dd9b3a50b.jpg",
+    "src/build/short/latex/sudocode-short.fls",
+    "src/build/tex-cache/luatex-cache/generic/names/luaotfload-lookup-cache.lua",
+    "etc/group.md",
+    "lost+found/3/5.md",
+    "src/build/short/latex/sudocode-short.toc",
+    "src/build/tex-cache/luatex-cache/generic/names/luaotfload-lookup-cache.luc",
+    "bin/babel.md",
+    "sys/kernel/Definition.md",
+    "bin/whoami.md",
+    "usr/bin/mount.md",
+    "sys/kernel/Bible.md",
+    "boot/this/book/0x3-userspace/LD.c.md",
+    "Makefile",
+    "lib/ld.so.md",
+    "sys/kernel/Authors.md",
+    "usr/lib/rubberhose/REMEMBERME.md",
+    "etc/Indentation.md",
+    "usr/share/dict/builtin/Pronoun.md",
+    "usr/share/dict/religion/gods/YHWH.md",
+    "usr/share/dict/builtin/Us.md",
+    "root/bin/sleep.md",
+    "etc/frag.d/Cause of Death.md",
+    "sbin/sudo.md",
+    "proc/1/welcome.md",
+    "etc/lexicon/Standup.md",
+    "etc/lexicon/Earth.md",
+    "etc/frag.d/Textus Nocturnus.md",
+    "etc/modernity/Short Takes 1.md",
+    "etc/apache/Rho.md",
+    "etc/syscalls.md"
   ]
 }

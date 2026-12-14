@@ -1,3 +1,28 @@
 {
-  "showRibbon": false
+  "showRibbon": true,
+  "cssTheme": "Everforest",
+  "enabledCssSnippets": [
+    "ld",
+    "hide-tags-in-publish",
+    "front-matter",
+    "tags",
+    "howto",
+    "code",
+    "image",
+    "monospace",
+    "hide-properties",
+    "font-mono",
+    "font-serif",
+    "font-size",
+    "proto-sinaitic",
+    "proto"
+  ],
+  "accentColor": "",
+  "theme": "obsidian",
+  "textFontFamily": "",
+  "interfaceFontFamily": "",
+  "monospaceFontFamily": "",
+  "baseFontSize": 16,
+  "baseFontSizeAction": true,
+  "nativeMenus": false
 }
