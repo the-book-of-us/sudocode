@@ -11,10 +11,14 @@
             "id": "207373a8c1f06c68",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "README.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "README"
             }
           }
         ]
@@ -183,8 +187,9 @@
       "publish:Publish changes...": false
     }
   },
-  "active": "91b4af5a27e26833",
+  "active": "207373a8c1f06c68",
   "lastOpenFiles": [
+    "usr/lib/boot/corrupt.md",
     "usr/share/dict/religion/sects/Scientology.md",
     "usr/share/dict/religion/sects/Reform Judaism.md",
     "usr/share/dict/religion/sects/Pentecostalism.md",
@@ -210,7 +215,6 @@
     "usr/share/dict/religion/believers/Agnostic.md",
     "usr/share/dict/alphabet/meanings/commie/经.md",
     "usr/share/dict/alphabet/meanings/commie/儿.md",
-    "usr/share/dict/alphabet/latin/uppercase/Z.md",
     "lib/reboot",
     "lib/boot",
     "src/sudocode-short.pdf",
