@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "3fa8565bbe99c61a",
+        "id": "6266c36be8e9b2dd",
         "type": "tabs",
         "children": [
           {
-            "id": "d16452a0c869ff17",
+            "id": "207373a8c1f06c68",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "var/mail/To the Professions.md",
-                "mode": "preview",
-                "source": true
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "To the Professions"
+              "title": "New tab"
             }
           }
         ]
@@ -186,8 +182,17 @@
       "bases:Create new base": false
     }
   },
-  "active": "d16452a0c869ff17",
+  "active": "91b4af5a27e26833",
   "lastOpenFiles": [
+    "usr/lib/rubberhose/ENUMAELISH.md",
+    "usr/bin/00-TODO.md",
+    "sys/kernel/Sudo Code.md",
+    "sys/class/wakeup/wakeup0.md",
+    "sys/block/writers.md",
+    "sbin/sudo.md",
+    "opt/code/code-of-conduct.in.md",
+    "root/bin/sleep.md",
+    "var/mail/To the Professions.md",
     "README.md",
     "src/sudocode-short.pdf",
     "yamr/Zanmen - The Proposal 1/gen/gen-0",
@@ -224,15 +229,6 @@
     "usr/share/dict/builtin/Pronoun.md",
     "usr/share/dict/religion/gods/YHWH.md",
     "usr/share/dict/builtin/Us.md",
-    "root/bin/sleep.md",
-    "etc/frag.d/Cause of Death.md",
-    "sbin/sudo.md",
-    "proc/1/welcome.md",
-    "etc/lexicon/Standup.md",
-    "etc/lexicon/Earth.md",
-    "etc/frag.d/Textus Nocturnus.md",
-    "etc/modernity/Short Takes 1.md",
-    "etc/apache/Rho.md",
-    "etc/syscalls.md"
+    "etc/frag.d/Cause of Death.md"
   ]
 }
