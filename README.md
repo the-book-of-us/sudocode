@@ -1,7 +1,7 @@
 # Sudocode
 
-This repository builds the Sudocode books as reading PDFs, KDP and Lulu
-paperbacks, and EPUBs. The manuscripts live in two Obsidian vaults in
+This repository builds the Sudocode books as reading PDFs, KDP hardcovers,
+KDP and Lulu paperbacks, and EPUBs. The manuscripts live in two Obsidian vaults in
 The Book of Us.
 
 | Edition | Prefix | Vault | Preview |
@@ -16,6 +16,9 @@ from The Book of Users anywhere in the filesystem.
 Run `make kdp`, `make lulu`, or `make ebook` to release The Book of Roots. Use
 the `root-` or `user-` prefix to choose a volume explicitly. The paperback
 targets default to 7 × 10 inches.
+
+Run `make kdp-hardcover` for the 8.25 × 11 inch premium color Book of Roots.
+The finished interior and case laminate cover go in `pub/kdp/8.25x11/hardcover/`.
 
 Clone `https://github.com/the-book-of-us/sudocode.git` and run `make build-pdf`.
 The build fetches both private vaults into `mnt/root` and `mnt/user` using your

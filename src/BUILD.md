@@ -26,6 +26,7 @@ run `make pull` before reading the vaults. Set `ROOT_VAULT_URL` and
 | Format | The Book of Roots | The Book of Users |
 | --- | --- | --- |
 | KDP paperback | `make kdp` or `make root-kdp` | `make user-kdp` |
+| KDP hardcover | `make kdp-hardcover` or `make root-kdp-hardcover` | `make user-kdp-hardcover` |
 | Lulu paperback | `make lulu` or `make root-lulu` | `make user-lulu` |
 | EPUB | `make ebook` or `make root-ebook` | `make user-ebook` |
 
@@ -42,6 +43,18 @@ fonts. Users outputs go under `usr/` within each publisher's directory. A
 larger trim adds a directory named by its dimensions, such as
 `pub/kdp/usr/8.25x11/`. The EPUBs go to `runtime/sudocode.epub` and
 `runtime/sudocode-usr.epub`.
+
+The KDP hardcover uses premium color on white paper, no bleed and an
+8.25 × 11 inch trim. Its PDFs go in the trim's `hardcover/` directory.
+The build measures each figure at its printed size, flattens transparency
+against white and resamples images below 300 ppi. For more detail, replace a
+low-resolution original in the vault or choose a higher-resolution print image
+in the manifest. The original files stay untouched.
+
+The printed page count determines the spine. Compare the wrap with the
+[KDP calculator](https://kdp.amazon.com/en_US/cover-templates) when changing
+the stock or format. If the manuscript grows past 550 pages, revisit the
+layout. `ROOT_KDP_BOTTOM_MARGIN` sets the bottom margin of the body text.
 
 The paperbacks use no-bleed interiors with inset title-page artwork. Each
 full-wrap cover has a ⅛-inch bleed and a spine sized for its printer and the

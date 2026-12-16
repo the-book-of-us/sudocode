@@ -17,6 +17,7 @@ BOOK_RELEASE_REPO ?= https://github.com/thedynamiclinker/logos-demos.git
 KDP_PAPER ?= premium-color
 VOLUME ?= 0
 PUBLISHER ?= kdp
+BINDING ?= paperback
 TRIM ?= 7x10
 ALPHABETICAL ?= 0
 ROOT_VAULT_URL ?= https://github.com/the-book-of-us/sudocode-root.git
@@ -57,16 +58,17 @@ trim-dir = $(if $(filter 7x10,$(TRIM)),,/$(TRIM))
 trim-width = $(word 1,$(subst x, ,$(TRIM)))
 trim-height = $(word 2,$(subst x, ,$(TRIM)))
 alpha-dir := $(if $(filter 1,$(ALPHABETICAL)),/alpha)
+binding-dir := $(if $(filter hardcover,$(BINDING)),/hardcover)
 
 output := $(edition-output)
-print-output := $(edition-output)$(alpha-dir)/$(PUBLISHER)/$(TRIM)
+print-output := $(edition-output)$(alpha-dir)/$(PUBLISHER)/$(TRIM)$(binding-dir)
 print-book := sudocode-$(PUBLISHER)
 ifeq ($(BUILD_PRINT),1)
 output := $(print-output)
 edition += $(if $(alpha-dir),--alphabetical)
 endif
 
-print-dir := ../pub/$(PUBLISHER)$(volume-dir)$(trim-dir)$(alpha-dir)
+print-dir := ../pub/$(PUBLISHER)$(volume-dir)$(trim-dir)$(alpha-dir)$(binding-dir)
 print-suffix := $(if $(filter kdp,$(PUBLISHER)),-vectorized)
 print-source := $(print-output)/$(print-book).pdf
 KDP_INTERIOR := ../pub/kdp$(volume-dir)$(alpha-dir)/sudocode-interior-vectorized.pdf
@@ -81,17 +83,20 @@ COVER_INPUT = $(or $(COVER_INTERIOR),$(shell \
 		fi; \
 	done))
 COVER_EDITION = --volume "$(VOLUME)" --prefix "$(prefix)"
-COVER_OPTIONS = $(COVER_EDITION) --publisher "$(PUBLISHER)" --trim "$(TRIM)" --paper "$(KDP_PAPER)"
+COVER_OPTIONS = $(COVER_EDITION) --publisher "$(PUBLISHER)" --binding "$(BINDING)" --trim "$(TRIM)" --paper "$(KDP_PAPER)"
 MARKDOWN := markdown+hard_line_breaks-implicit_figures-yaml_metadata_block-raw_tex-simple_tables-multiline_tables-grid_tables-blank_before_header
 TRANSCRIPTS := $(if $(filter 1,$(IMAGE_TRANSCRIPTS)),--image-transcripts)
 
 .PHONY: clone pull build build-pdf short short-pdf kdp-interior manuscript short-manuscript story-tex short-story-tex open publish publish-kdp cover clean help
-.PHONY: $(paperback-targets) $(ebook-targets) print-build print-interior print-pair
+.PHONY: $(paperback-targets) $(hardcover-targets) $(ebook-targets) print-build print-interior print-pair
 .PHONY: $(alpha-interior-targets) print-interior-vectorized
 .PHONY: $(special-cover-targets) special-cover-interior
 
 $(ebook-targets):
 	$(MAKE) VOLUME=$(call edition-volume,$@) ebook-build
+
+$(hardcover-targets):
+	$(MAKE) VOLUME=$(call edition-volume,$@) PUBLISHER=kdp BINDING=hardcover TRIM=8.25x11 print-build
 
 $(filter-out %lulu-8.25x11,$(paperback-targets)):
 	$(MAKE) VOLUME=$(call edition-volume,$@) PUBLISHER=$(call publisher,$@) TRIM=$(call trim,$@) print-build
@@ -164,6 +169,15 @@ build-pdf: reading-pdf := $(book).pdf
 print-interior: book := $(print-book)
 print-interior: print-options := \def\SudocodeTrimWidth{$(trim-width)in}\def\SudocodeTrimHeight{$(trim-height)in}
 print-interior: print-options += $(if $(filter lulu,$(PUBLISHER)),\def\SudocodeGutter{1.25in})
+ifeq ($(BINDING),hardcover)
+print-interior: export TEXMFVAR := $(abspath $(print-output)/texmf-var)
+print-interior: print-options += \def\SudocodeHardcover{1}
+ifeq ($(VOLUME),0)
+# Fit the full story under KDP's 550-page limit at the original type size.
+ROOT_KDP_BOTTOM_MARGIN ?= .725in
+print-interior: print-options += \def\SudocodeBottomMargin{$(ROOT_KDP_BOTTOM_MARGIN)}
+endif
+endif
 # Preserve the proof pagination of the 7 × 10 Book of Roots paperback.
 ifeq ($(VOLUME)/$(PUBLISHER)/$(TRIM)/$(ALPHABETICAL),0/kdp/7x10/0)
 ROOT_KDP_BOTTOM_MARGIN ?= .788in
@@ -243,13 +257,17 @@ print-pair: pull $(if $(COVER_INTERIOR),,print-interior $(if $(filter kdp,$(PUBL
 		source="$(print-source)"; \
 	fi; \
 	if [ "$(PUBLISHER)" = kdp ] && [ -z "$(COVER_INTERIOR)" ]; then \
+		if [ "$(BINDING)" = hardcover ]; then \
+			$(PYTHON) print_images.py "$$source" "$$stage/print.pdf"; \
+			source="$$stage/print.pdf"; \
+		fi; \
 		"$(BOOK_RELEASE)" vectorize "$$source" "$$interior"; \
 	else \
 		cp -- "$$source" "$$interior"; \
 		$(QPDF) --check "$$interior"; \
 	fi; \
 	flock -s ../mnt/.vaults.lock $(PYTHON) kdp_cover.py "$$interior" "$$stage/sudocode-cover$(print-suffix).pdf" $(COVER_OPTIONS) --check-interior-fonts; \
-	mv -f -- "$$stage"/*.pdf "$(print-dir)/"; \
+	mv -f -- "$$stage"/sudocode-*.pdf "$(print-dir)/"; \
 	printf '%s\n' "$(print-dir)/sudocode-interior$(print-suffix).pdf" "$(print-dir)/sudocode-cover$(print-suffix).pdf"
 
 publish: build-pdf $(BOOK_RELEASE) $(if $(filter 0,$(VOLUME)),publish-kdp)
@@ -270,6 +288,7 @@ help:
 	@printf '%s\n' 'make [clone | pull | build | open | short | publish | cover | clean | install | develop | uninstall]'
 	@printf '%s\n' 'VOLUME=0 builds / (default). VOLUME=1 builds The Book of Users additions.' \
 		'make kdp        (paperback interior and cover with outlined fonts)' \
+		'make kdp-hardcover  (8.25 × 11 premium color interior and case laminate cover)' \
 		'make lulu       (paperback interior and cover with embedded fonts)' \
 		'make ebook      (validated EPUB)' \
 		'Add root- or user- to select a volume explicitly.' \

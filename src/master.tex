@@ -74,6 +74,10 @@
 \setlength{\parskip}{.39em plus .14em minus .08em}
 \setlength{\parindent}{0pt}
 \setlength{\headheight}{22pt}
+\ifdefined\SudocodeHardcover
+  % Keep chapter folios above the bottom safe margin on the taller text block.
+  \setlength{\footskip}{18pt}
+\fi
 \setlength{\emergencystretch}{3em}
 \tolerance=1600
 \raggedbottom
@@ -241,6 +245,11 @@
   \null
 \end{titlepage}
 
+\ifdefined\SudocodeHardcover\thispagestyle{empty}\fi
 \mainmatter
 \input{\SudocodeBuildDir/story.tex}
+% Include the last verso in the PDF used to measure the case.
+\ifdefined\SudocodeHardcover
+  \clearpage\pagestyle{empty}\cleardoublepage
+\fi
 \end{document}

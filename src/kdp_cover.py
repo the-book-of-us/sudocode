@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a Sudocode paperback wrap for a finished KDP or Lulu interior."""
+"""Render a Sudocode print wrap for a finished KDP or Lulu interior."""
 
 import argparse
 import os
@@ -19,6 +19,7 @@ USERS_README = ROOT / "pub/covers/sudocode-users-readme.md"
 SUBPROCESS_ENV = {**os.environ, "LC_ALL": "C"}
 TRIMS = {"7x10": (504, 720), "8.25x11": (594, 792), "8.5x11": (612, 792)}  # PDF points
 BLEED = 9  # 0.125 in
+MM = 72 / 25.4  # PDF points per millimeter
 # KDP paperback stock in inches per page, with page limits for 7 x 10 in.
 # https://kdp.amazon.com/en_US/help/topic/G201953020
 # https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6
@@ -93,6 +94,37 @@ def paperback_spine(pages, publisher, paper):
     return printed_pages, printed_pages * thickness * 72
 
 
+def cover_layout(pages, publisher, paper, trim, binding):
+    panel_width, panel_height = TRIMS[trim]
+    if binding == "hardcover":
+        if (publisher, paper, trim) != ("kdp", "premium-color", "8.25x11"):
+            raise ValueError("the hardcover edition uses KDP premium color at 8.25 x 11 in")
+        printed_pages = pages + pages % 2
+        if not 76 <= printed_pages <= 550:
+            raise ValueError(f"KDP hardcover requires 76 to 550 printed pages, got {printed_pages}")
+        # Case allowances in the Genesis wrap, checked against KDP's print templates.
+        # https://kdp.amazon.com/en_US/cover-templates
+        edge = 15 * MM
+        panel_width += 5 * MM
+        panel_height += 6 * MM
+        spine = printed_pages * PAPER[paper][0] * 72 + 4.8 * MM
+    else:
+        printed_pages, spine = paperback_spine(pages, publisher, paper)
+        edge = BLEED
+
+    width = 2 * (edge + panel_width) + spine
+    return printed_pages, {
+        "CoverWidth": width,
+        "CoverHeight": panel_height + 2 * edge,
+        "CoverBleed": edge,
+        "CoverTrimWidth": panel_width,
+        "CoverTrimHeight": panel_height,
+        "CoverFrontLeft": edge + panel_width + spine,
+        "CoverSpineCenter": width / 2,
+        "CoverSpineSafeWidth": spine - (18 if publisher == "lulu" else 9),
+    }
+
+
 def check_fonts(path, publisher):
     fonts = run("pdffonts", path).splitlines()[2:]
     if publisher == "kdp" and fonts:
@@ -102,28 +134,17 @@ def check_fonts(path, publisher):
 
 
 def render(interior, paper, output, readme=None, volume=0, prefix="/",
-           publisher="kdp", trim="7x10", check_interior_fonts=False, artwork_volume=None):
+           publisher="kdp", trim="7x10", check_interior_fonts=False, artwork_volume=None,
+           binding="paperback"):
     if artwork_volume is None:
         artwork_volume = volume
     if readme is None:
         readme = USERS_README if artwork_volume == 1 else README
     pages = check_interior_trim(interior, trim)
-    printed_pages, spine = paperback_spine(pages, publisher, paper)
+    printed_pages, lengths = cover_layout(pages, publisher, paper, trim, binding)
     if check_interior_fonts:
         check_fonts(interior, publisher)
-    trim_width, trim_height = TRIMS[trim]
-    width = trim_width * 2 + spine + 2 * BLEED
-    height = trim_height + 2 * BLEED
-    lengths = {
-        "CoverWidth": width,
-        "CoverHeight": height,
-        "CoverBleed": BLEED,
-        "CoverTrimWidth": trim_width,
-        "CoverTrimHeight": trim_height,
-        "CoverFrontLeft": BLEED + trim_width + spine,
-        "CoverSpineCenter": BLEED + trim_width + spine / 2,
-        "CoverSpineSafeWidth": spine - (18 if publisher == "lulu" else 9),
-    }
+    width, height = lengths["CoverWidth"], lengths["CoverHeight"]
     settings = "".join(f"\\def\\{name}{{{value:.7f}bp}}\n" for name, value in lengths.items())
     volume_label, subtitle = VOLUME_LABELS[volume]
     settings += (f"\\def\\CoverEdition{{{artwork_volume}}}\n"
@@ -162,7 +183,7 @@ def render(interior, paper, output, readme=None, volume=0, prefix="/",
         if run("pdfimages", "-list", candidate).splitlines()[2:]:
             raise ValueError("the cover PDF contains raster images")
         candidate.replace(output)
-    print(f"Built {output} ({width/72:.6f} x {height/72:.3f} in, {printed_pages} pages, {publisher})")
+    print(f"Built {output} ({width/72:.6f} x {height/72:.3f} in, {printed_pages} pages, {publisher} {binding})")
 
 
 def main():
@@ -170,6 +191,7 @@ def main():
     parser.add_argument("interior", type=Path)
     parser.add_argument("output", type=Path, nargs="?", help="omit to check the interior trim only")
     parser.add_argument("--publisher", choices=("kdp", "lulu"), default="kdp")
+    parser.add_argument("--binding", choices=("paperback", "hardcover"), default="paperback")
     parser.add_argument("--trim", choices=TRIMS, default="7x10")
     parser.add_argument("--paper", choices=PAPER, default="premium-color")
     parser.add_argument("--readme", type=Path, help="override the selected volume's back-cover copy")
@@ -192,7 +214,8 @@ def main():
             check_interior_trim(args.interior, args.trim)
         else:
             render(args.interior, args.paper, args.output, args.readme, args.volume, args.prefix,
-                   args.publisher, args.trim, args.check_interior_fonts, artwork_volume=args.artwork_volume)
+                   args.publisher, args.trim, args.check_interior_fonts, artwork_volume=args.artwork_volume,
+                   binding=args.binding)
     except subprocess.CalledProcessError as error:
         if error.output:
             print(error.output, file=sys.stderr)
